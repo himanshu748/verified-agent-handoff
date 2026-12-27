@@ -54,6 +54,39 @@ PYTHONPATH=../contextfirewall/backend .venv/bin/python producer.py run-evidence
 
 Use a new `run-evidence` directory each time. The producer stops if the approved candidate or graph verdict differs. The receiver starts Knolo with a fresh temporary home and copied image, checks the pin, verifies the real MCP hits exclude stale/unsupported content, records and verifies receipts, and tests rejection of a changed image. The demo has no application telemetry, cloud calls, model costs, published hubs, or deployment. Only dependencies were downloaded. On Windows, use the documented commands from a POSIX shell/WSL; native Windows execution has not been tested.
 
+## Reviewer lab — a verified receipt is necessary, not sufficient
+
+Open [review.html](review.html) directly from this checkout (no install, account, server, network request or model required). The standalone page is a **viewer of recorded real evidence, not a live verifier**. It displays six scenarios and exposes the complete archived and fresh receipts, CLI verify/cite outputs, actual replayed MCP hits, and recorded ContextFirewall and Memory-PR decisions.
+
+The new receiver gate preserves the original skills-only image, policy, pin, receipt and producer records byte-for-byte. A new isolated local mount replays the approved query and obtains an unrelated, zero-hit query. Both newly exported caller-redacted receipts **really pass** local CLI verify/cite, as does the archived receipt. The retained and fresh intended query have identical result roots despite distinct receipt IDs. The unrelated receipt has a different question/result root, so the consumer must hold even though integrity passes.
+
+| Scenario | Knolo receipt integrity | Local review |
+|---|---|---|
+| Complete supported format + renderer | PASS | ALLOW |
+| New format + stale renderer | PASS | HOLD |
+| Unsupported future format | PASS | HOLD |
+| Missing renderer | PASS | HOLD |
+| Coherent pair with unrelated zero-hit receipt | PASS | HOLD |
+| Fresh intended query, same current facts | PASS | ALLOW |
+
+The consumer checks exact question binding, actual returned byte ranges and state/plan/result roots, approved fixture text, ContextFirewall selection, Memory-PR dependency review and exact complete scope. The new proof runner re-verifies actual CLI receipts rather than trusting HTML or arbitrary caller-supplied verification claims. These are synthetic deterministic teaching cases, not real approval authority or a production security gate.
+
+Reproduce the review report after the original pinned dependency installation:
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+python3 review_gate.py
+python3 render_review.py
+python3 -m unittest -v review_gate_test.py
+```
+
+- [reviewer/report.json](reviewer/report.json): all actual CLI outputs, MCP hits and per-case decisions.
+- [Fresh receipt](reviewer/fresh.receipt.json) · [Unrelated receipt](reviewer/unrelated.receipt.json): actual newly exported receipts for the same original pinned image.
+- `review_gate_test.py`: eight tests, including all 18 combinations of six proposed handoffs and three actual receipts, cross-checks of exact pin and result-root, wrong CLI-result binding, mismatched byte ranges, wrong producer record and extra facts.
+- Optional browser smoke: `python3 browser_review_test.py --chromium /path/to/chromium` with Playwright installed. It opens a local file, exercises all six cases on desktop/mobile and checks no network requests or page errors.
+
+The original producer and receiver remain reproducible using the commands above. Fresh local Knolo replay and consumer tests do not independently re-run upstream producers unless the pinned Python dependencies are also installed and `producer.py` is run separately.
+
 ## Challenge context and acknowledgments
 
 [Knolo Open-Source Challenge #294](https://github.com/HiveForensics-AI/knolo-core/issues/294), lane 3 (original reusable knowledge pack): this example combines ContextFirewall and Memory-PR with the published Knolo `@knolo/cli` 6.2.11, `@knolo/box` 0.1.2, `@knolo/mcp` 0.2.4. Transitive versions are locked in `package-lock.json`. The repository includes no copied upstream source code; the upstream libraries are installed separately under their own license terms, and no LLM provider is required. The original example is licensed under Apache-2.0. Development and verification were performed with AI coding assistance; the human entrant is responsible for submission and confirming licensing.

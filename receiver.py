@@ -21,7 +21,7 @@ def run(tool, args, home, *, check=True):
         raise RuntimeError(f'{tool} {args[0]}: {p.stderr[-1500:]} {p.stdout[-1500:]}')
     return p
 
-def search(config, home):
+def search(config, home, query="library label handoff format renderer", *, require_current=True):
     with subprocess.Popen([str(BIN/'knolo-mcp'), '--config',str(config)],
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                           env={'PATH':os.environ['PATH'],'HOME':str(home)}, text=False) as server:
@@ -51,12 +51,13 @@ def search(config, home):
             request('notifications/initialized')
             tools=request('tools/list',{},2)
             assert 'knolo_search' in [t['name'] for t in tools['tools']]
-            result=request('tools/call',{'name':'knolo_search','arguments':{'query':'library label handoff format renderer','imageIds':['skills']}},3)
+            result=request('tools/call',{'name':'knolo_search','arguments':{'query':query,'imageIds':['skills']}},3)
             assert not result.get('isError'),result
             actual=result['structuredContent']
             serialized=json.dumps(actual['hits'])
-            assert 'label-format-v2' in serialized and 'renderer-v2' in serialized,actual
-            assert 'label-format-v1' not in serialized and 'label-format-v3' not in serialized
+            if require_current:
+                assert 'label-format-v2' in serialized and 'renderer-v2' in serialized,actual
+                assert 'label-format-v1' not in serialized and 'label-format-v3' not in serialized
             return actual['receipts'][0]['receiptId'], actual
         finally:
             selector.close(); server.terminate()

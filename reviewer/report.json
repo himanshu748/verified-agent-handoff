@@ -1,0 +1,778 @@
+{
+  "source": "Fresh local stdio MCP replay and actual CLI verify/cite; prior ContextFirewall/Memory-PR records are retained producer observations.",
+  "pack": {
+    "sha256": "7f2e818ec4a7adb4234aefdd6774448e2e1c198c621245c548645db2952d7fae",
+    "stateRoot": "sha256-8a847c3f156452bcda0933c4bf8e651867a8b111c9492d99e0a5c33857dcbe2d",
+    "query_receipt_id": "qr_10058cfb1b9e4ef7943b93f6",
+    "verified": true,
+    "cited": true,
+    "changed_image_rejected": true,
+    "approved_content_retrieved": true,
+    "rejected_content_retrieved": false
+  },
+  "producer": {
+    "synthetic": true,
+    "contextfirewall_checks": [
+      {
+        "id": "old-format",
+        "passed": false,
+        "checks": {
+          "secret": true,
+          "staleness": false,
+          "contradiction": true,
+          "evidence": true
+        }
+      },
+      {
+        "id": "new-format",
+        "passed": true,
+        "checks": {
+          "secret": true,
+          "staleness": true,
+          "contradiction": true,
+          "evidence": true
+        }
+      },
+      {
+        "id": "unsupported-format",
+        "passed": false,
+        "checks": {
+          "secret": true,
+          "staleness": true,
+          "contradiction": false,
+          "evidence": false
+        }
+      }
+    ],
+    "memory_pr_partial": {
+      "blocked": true,
+      "rules": [
+        "stale-derivation"
+      ]
+    },
+    "memory_pr_complete": {
+      "blocked": false,
+      "current": {
+        "format": "label-format-v2",
+        "renderer": "renderer-v2"
+      }
+    }
+  },
+  "proofs": {
+    "fresh": {
+      "bundle": {
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "pack": {
+          "byteSha256": "7f2e818ec4a7adb4234aefdd6774448e2e1c198c621245c548645db2952d7fae",
+          "stateRoot": "sha256-8a847c3f156452bcda0933c4bf8e651867a8b111c9492d99e0a5c33857dcbe2d"
+        },
+        "principal": "box:reader",
+        "policy": {
+          "version": 1,
+          "default": "deny",
+          "rules": [
+            {
+              "effect": "allow",
+              "action": "query",
+              "principal": "box:reader",
+              "kind": "chunk"
+            },
+            {
+              "effect": "allow",
+              "action": "read",
+              "principal": "box:reader",
+              "kind": "chunk"
+            }
+          ]
+        },
+        "redacted": {
+          "caller": true
+        },
+        "receipt": {
+          "version": "openclaw-knolo-query-v1",
+          "receiptId": "qr_57fe90b5a83b49d482aaf1d8",
+          "createdAt": "2026-12-27T10:56:32.591Z",
+          "imageId": "skills",
+          "byteSha256": "7f2e818ec4a7adb4234aefdd6774448e2e1c198c621245c548645db2952d7fae",
+          "stateRoot": "sha256-8a847c3f156452bcda0933c4bf8e651867a8b111c9492d99e0a5c33857dcbe2d",
+          "query": "library label handoff format renderer",
+          "match": "all",
+          "hitCount": 2,
+          "durationMs": 68,
+          "queryResult": {
+            "version": 1,
+            "stateRoot": "sha256-8a847c3f156452bcda0933c4bf8e651867a8b111c9492d99e0a5c33857dcbe2d",
+            "plan": {
+              "version": 1,
+              "source": "knowledge-image-v5",
+              "kind": "chunk",
+              "filters": [],
+              "search": null,
+              "limit": 8,
+              "textQuery": {
+                "mode": "all",
+                "terms": [
+                  {
+                    "text": "library",
+                    "phrase": false
+                  },
+                  {
+                    "text": "label",
+                    "phrase": false
+                  },
+                  {
+                    "text": "handoff",
+                    "phrase": false
+                  },
+                  {
+                    "text": "format",
+                    "phrase": false
+                  },
+                  {
+                    "text": "renderer",
+                    "phrase": false
+                  }
+                ],
+                "rank": "relevance"
+              }
+            },
+            "planRoot": "sha256-6626b9cb40b799d45ff25fe62edce5f834a27025a6708fa2c1864e72d8341481",
+            "hits": [
+              {
+                "objectId": "sha256-9c21dc998c34801b108b17de0ade453d89ad7abc8618d950faf02c2326470f14",
+                "kind": "chunk"
+              },
+              {
+                "objectId": "sha256-9696573b5ec844a4465d9c08e3111b8a269b277e962bb19f67b304efd6577e7d",
+                "kind": "chunk"
+              }
+            ],
+            "resultRoot": "sha256-f88548846f5679c7e4d835359a25e5b8708fe3448ee40d5e0b5dc0a82651d0ac"
+          },
+          "authorization": {
+            "version": 1,
+            "stateRoot": "sha256-8a847c3f156452bcda0933c4bf8e651867a8b111c9492d99e0a5c33857dcbe2d",
+            "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+            "planRoot": "sha256-6626b9cb40b799d45ff25fe62edce5f834a27025a6708fa2c1864e72d8341481",
+            "principal": "box:reader",
+            "action": "query",
+            "decision": "allow",
+            "allowedHits": [
+              {
+                "objectId": "sha256-9c21dc998c34801b108b17de0ade453d89ad7abc8618d950faf02c2326470f14",
+                "kind": "chunk"
+              },
+              {
+                "objectId": "sha256-9696573b5ec844a4465d9c08e3111b8a269b277e962bb19f67b304efd6577e7d",
+                "kind": "chunk"
+              }
+            ],
+            "deniedHits": [],
+            "authorizationRoot": "sha256-2e71ef2df77be9fdf646b2bb99cb44dcf9daa5faf715c6599ac8718f87543d32"
+          },
+          "returned": [
+            {
+              "objectId": "sha256-9c21dc998c34801b108b17de0ade453d89ad7abc8618d950faf02c2326470f14",
+              "start": 0,
+              "end": 375
+            },
+            {
+              "objectId": "sha256-9696573b5ec844a4465d9c08e3111b8a269b277e962bb19f67b304efd6577e7d",
+              "start": 0,
+              "end": 184
+            }
+          ]
+        }
+      },
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_57fe90b5a83b49d482aaf1d8",
+        "byteSha256": "7f2e818ec4a7adb4234aefdd6774448e2e1c198c621245c548645db2952d7fae",
+        "stateRoot": "sha256-8a847c3f156452bcda0933c4bf8e651867a8b111c9492d99e0a5c33857dcbe2d",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-acc52b93cf3132e02a9b0dcefe9364917f12723f6efe9c8bc226e4101a5a6755",
+        "pack": {
+          "byteSha256": "7f2e818ec4a7adb4234aefdd6774448e2e1c198c621245c548645db2952d7fae",
+          "stateRoot": "sha256-8a847c3f156452bcda0933c4bf8e651867a8b111c9492d99e0a5c33857dcbe2d"
+        }
+      },
+      "hits": [
+        {
+          "imageId": "skills",
+          "objectId": "sha256-9c21dc998c34801b108b17de0ade453d89ad7abc8618d950faf02c2326470f14",
+          "kind": "chunk",
+          "excerpt": "source: skills/library-label-handoff/SKILL.md\nlocator: lines 5-9\n\n# Approved library label handoff\nFor the fictional library label project, use label-format-v2 with renderer-v2.\nThe format and renderer must change together. The renderer depends on the approved format.\nThe source is the synthetic label-spec-v2.md fixture. This is a reviewed example, not production guidance.",
+          "start": 0,
+          "end": 375,
+          "stateRoot": "sha256-8a847c3f156452bcda0933c4bf8e651867a8b111c9492d99e0a5c33857dcbe2d",
+          "planRoot": "sha256-6626b9cb40b799d45ff25fe62edce5f834a27025a6708fa2c1864e72d8341481",
+          "resultRoot": "sha256-f88548846f5679c7e4d835359a25e5b8708fe3448ee40d5e0b5dc0a82651d0ac",
+          "receiptId": "qr_57fe90b5a83b49d482aaf1d8",
+          "match": "all"
+        },
+        {
+          "imageId": "skills",
+          "objectId": "sha256-9696573b5ec844a4465d9c08e3111b8a269b277e962bb19f67b304efd6577e7d",
+          "kind": "chunk",
+          "excerpt": "source: skills/library-label-handoff/SKILL.md\nlocator: lines 1-4\n\n---\nname: library-label-handoff\ndescription: Approved format and renderer for the fictional library label project.\n---",
+          "start": 0,
+          "end": 184,
+          "stateRoot": "sha256-8a847c3f156452bcda0933c4bf8e651867a8b111c9492d99e0a5c33857dcbe2d",
+          "planRoot": "sha256-6626b9cb40b799d45ff25fe62edce5f834a27025a6708fa2c1864e72d8341481",
+          "resultRoot": "sha256-f88548846f5679c7e4d835359a25e5b8708fe3448ee40d5e0b5dc0a82651d0ac",
+          "receiptId": "qr_57fe90b5a83b49d482aaf1d8",
+          "match": "all"
+        }
+      ]
+    },
+    "unrelated": {
+      "bundle": {
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "pack": {
+          "byteSha256": "7f2e818ec4a7adb4234aefdd6774448e2e1c198c621245c548645db2952d7fae",
+          "stateRoot": "sha256-8a847c3f156452bcda0933c4bf8e651867a8b111c9492d99e0a5c33857dcbe2d"
+        },
+        "principal": "box:reader",
+        "policy": {
+          "version": 1,
+          "default": "deny",
+          "rules": [
+            {
+              "effect": "allow",
+              "action": "query",
+              "principal": "box:reader",
+              "kind": "chunk"
+            },
+            {
+              "effect": "allow",
+              "action": "read",
+              "principal": "box:reader",
+              "kind": "chunk"
+            }
+          ]
+        },
+        "redacted": {
+          "caller": true
+        },
+        "receipt": {
+          "version": "openclaw-knolo-query-v1",
+          "receiptId": "qr_37b69a72b6ec413daa013f66",
+          "createdAt": "2026-12-27T10:56:40.613Z",
+          "imageId": "skills",
+          "byteSha256": "7f2e818ec4a7adb4234aefdd6774448e2e1c198c621245c548645db2952d7fae",
+          "stateRoot": "sha256-8a847c3f156452bcda0933c4bf8e651867a8b111c9492d99e0a5c33857dcbe2d",
+          "query": "orchard rainfall telescope",
+          "match": "none",
+          "hitCount": 0,
+          "durationMs": 19,
+          "queryResult": {
+            "version": 1,
+            "stateRoot": "sha256-8a847c3f156452bcda0933c4bf8e651867a8b111c9492d99e0a5c33857dcbe2d",
+            "plan": {
+              "version": 1,
+              "source": "knowledge-image-v5",
+              "kind": "chunk",
+              "filters": [],
+              "search": null,
+              "limit": 8,
+              "textQuery": {
+                "mode": "all",
+                "terms": [
+                  {
+                    "text": "orchard",
+                    "phrase": false
+                  },
+                  {
+                    "text": "rainfall",
+                    "phrase": false
+                  },
+                  {
+                    "text": "telescope",
+                    "phrase": false
+                  }
+                ],
+                "rank": "relevance"
+              }
+            },
+            "planRoot": "sha256-d71da6eaa0867b5caed0beccfae0a08a66d1c2ab8c0a1967cdd121fbd209d746",
+            "hits": [],
+            "resultRoot": "sha256-c132155cbf45633b9c5bf69ab22ab29676f253a65f2d8c08ed0690d0b152a7f7"
+          },
+          "authorization": {
+            "version": 1,
+            "stateRoot": "sha256-8a847c3f156452bcda0933c4bf8e651867a8b111c9492d99e0a5c33857dcbe2d",
+            "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+            "planRoot": "sha256-d71da6eaa0867b5caed0beccfae0a08a66d1c2ab8c0a1967cdd121fbd209d746",
+            "principal": "box:reader",
+            "action": "query",
+            "decision": "allow",
+            "allowedHits": [],
+            "deniedHits": [],
+            "authorizationRoot": "sha256-f7e3c2588c9a91bd640b980c22ab1d043d1cc0c51b0fde0c665acb7165c46dd6"
+          },
+          "returned": []
+        }
+      },
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_37b69a72b6ec413daa013f66",
+        "byteSha256": "7f2e818ec4a7adb4234aefdd6774448e2e1c198c621245c548645db2952d7fae",
+        "stateRoot": "sha256-8a847c3f156452bcda0933c4bf8e651867a8b111c9492d99e0a5c33857dcbe2d",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-7e9ed28ab13b54af27597846c2d3913d94df940cd74188af06dc0b6f7ad0f09b",
+        "pack": {
+          "byteSha256": "7f2e818ec4a7adb4234aefdd6774448e2e1c198c621245c548645db2952d7fae",
+          "stateRoot": "sha256-8a847c3f156452bcda0933c4bf8e651867a8b111c9492d99e0a5c33857dcbe2d"
+        }
+      },
+      "hits": []
+    },
+    "retained": {
+      "bundle": {
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "pack": {
+          "byteSha256": "7f2e818ec4a7adb4234aefdd6774448e2e1c198c621245c548645db2952d7fae",
+          "stateRoot": "sha256-8a847c3f156452bcda0933c4bf8e651867a8b111c9492d99e0a5c33857dcbe2d"
+        },
+        "principal": "box:reader",
+        "policy": {
+          "version": 1,
+          "default": "deny",
+          "rules": [
+            {
+              "effect": "allow",
+              "action": "query",
+              "principal": "box:reader",
+              "kind": "chunk"
+            },
+            {
+              "effect": "allow",
+              "action": "read",
+              "principal": "box:reader",
+              "kind": "chunk"
+            }
+          ]
+        },
+        "redacted": {
+          "caller": true
+        },
+        "receipt": {
+          "version": "openclaw-knolo-query-v1",
+          "receiptId": "qr_10058cfb1b9e4ef7943b93f6",
+          "createdAt": "2026-12-25T04:23:06.910Z",
+          "imageId": "skills",
+          "byteSha256": "7f2e818ec4a7adb4234aefdd6774448e2e1c198c621245c548645db2952d7fae",
+          "stateRoot": "sha256-8a847c3f156452bcda0933c4bf8e651867a8b111c9492d99e0a5c33857dcbe2d",
+          "query": "library label handoff format renderer",
+          "match": "all",
+          "hitCount": 2,
+          "durationMs": 17,
+          "queryResult": {
+            "version": 1,
+            "stateRoot": "sha256-8a847c3f156452bcda0933c4bf8e651867a8b111c9492d99e0a5c33857dcbe2d",
+            "plan": {
+              "version": 1,
+              "source": "knowledge-image-v5",
+              "kind": "chunk",
+              "filters": [],
+              "search": null,
+              "limit": 8,
+              "textQuery": {
+                "mode": "all",
+                "terms": [
+                  {
+                    "text": "library",
+                    "phrase": false
+                  },
+                  {
+                    "text": "label",
+                    "phrase": false
+                  },
+                  {
+                    "text": "handoff",
+                    "phrase": false
+                  },
+                  {
+                    "text": "format",
+                    "phrase": false
+                  },
+                  {
+                    "text": "renderer",
+                    "phrase": false
+                  }
+                ],
+                "rank": "relevance"
+              }
+            },
+            "planRoot": "sha256-6626b9cb40b799d45ff25fe62edce5f834a27025a6708fa2c1864e72d8341481",
+            "hits": [
+              {
+                "objectId": "sha256-9c21dc998c34801b108b17de0ade453d89ad7abc8618d950faf02c2326470f14",
+                "kind": "chunk"
+              },
+              {
+                "objectId": "sha256-9696573b5ec844a4465d9c08e3111b8a269b277e962bb19f67b304efd6577e7d",
+                "kind": "chunk"
+              }
+            ],
+            "resultRoot": "sha256-f88548846f5679c7e4d835359a25e5b8708fe3448ee40d5e0b5dc0a82651d0ac"
+          },
+          "authorization": {
+            "version": 1,
+            "stateRoot": "sha256-8a847c3f156452bcda0933c4bf8e651867a8b111c9492d99e0a5c33857dcbe2d",
+            "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+            "planRoot": "sha256-6626b9cb40b799d45ff25fe62edce5f834a27025a6708fa2c1864e72d8341481",
+            "principal": "box:reader",
+            "action": "query",
+            "decision": "allow",
+            "allowedHits": [
+              {
+                "objectId": "sha256-9c21dc998c34801b108b17de0ade453d89ad7abc8618d950faf02c2326470f14",
+                "kind": "chunk"
+              },
+              {
+                "objectId": "sha256-9696573b5ec844a4465d9c08e3111b8a269b277e962bb19f67b304efd6577e7d",
+                "kind": "chunk"
+              }
+            ],
+            "deniedHits": [],
+            "authorizationRoot": "sha256-2e71ef2df77be9fdf646b2bb99cb44dcf9daa5faf715c6599ac8718f87543d32"
+          },
+          "returned": [
+            {
+              "objectId": "sha256-9c21dc998c34801b108b17de0ade453d89ad7abc8618d950faf02c2326470f14",
+              "start": 0,
+              "end": 375
+            },
+            {
+              "objectId": "sha256-9696573b5ec844a4465d9c08e3111b8a269b277e962bb19f67b304efd6577e7d",
+              "start": 0,
+              "end": 184
+            }
+          ]
+        }
+      },
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_10058cfb1b9e4ef7943b93f6",
+        "byteSha256": "7f2e818ec4a7adb4234aefdd6774448e2e1c198c621245c548645db2952d7fae",
+        "stateRoot": "sha256-8a847c3f156452bcda0933c4bf8e651867a8b111c9492d99e0a5c33857dcbe2d",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-88e658a8d673ddb12e1544cea10f3862b3caaf284a815a60a2fb392a30c3e0df",
+        "pack": {
+          "byteSha256": "7f2e818ec4a7adb4234aefdd6774448e2e1c198c621245c548645db2952d7fae",
+          "stateRoot": "sha256-8a847c3f156452bcda0933c4bf8e651867a8b111c9492d99e0a5c33857dcbe2d"
+        }
+      },
+      "hits": [
+        {
+          "imageId": "skills",
+          "objectId": "sha256-9c21dc998c34801b108b17de0ade453d89ad7abc8618d950faf02c2326470f14",
+          "kind": "chunk",
+          "excerpt": "source: skills/library-label-handoff/SKILL.md\nlocator: lines 5-9\n\n# Approved library label handoff\nFor the fictional library label project, use label-format-v2 with renderer-v2.\nThe format and renderer must change together. The renderer depends on the approved format.\nThe source is the synthetic label-spec-v2.md fixture. This is a reviewed example, not production guidance.",
+          "start": 0,
+          "end": 375,
+          "stateRoot": "sha256-8a847c3f156452bcda0933c4bf8e651867a8b111c9492d99e0a5c33857dcbe2d",
+          "planRoot": "sha256-6626b9cb40b799d45ff25fe62edce5f834a27025a6708fa2c1864e72d8341481",
+          "resultRoot": "sha256-f88548846f5679c7e4d835359a25e5b8708fe3448ee40d5e0b5dc0a82651d0ac",
+          "receiptId": "qr_57fe90b5a83b49d482aaf1d8",
+          "match": "all"
+        },
+        {
+          "imageId": "skills",
+          "objectId": "sha256-9696573b5ec844a4465d9c08e3111b8a269b277e962bb19f67b304efd6577e7d",
+          "kind": "chunk",
+          "excerpt": "source: skills/library-label-handoff/SKILL.md\nlocator: lines 1-4\n\n---\nname: library-label-handoff\ndescription: Approved format and renderer for the fictional library label project.\n---",
+          "start": 0,
+          "end": 184,
+          "stateRoot": "sha256-8a847c3f156452bcda0933c4bf8e651867a8b111c9492d99e0a5c33857dcbe2d",
+          "planRoot": "sha256-6626b9cb40b799d45ff25fe62edce5f834a27025a6708fa2c1864e72d8341481",
+          "resultRoot": "sha256-f88548846f5679c7e4d835359a25e5b8708fe3448ee40d5e0b5dc0a82651d0ac",
+          "receiptId": "qr_57fe90b5a83b49d482aaf1d8",
+          "match": "all"
+        }
+      ]
+    }
+  },
+  "scenarios": [
+    {
+      "id": "complete",
+      "title": "Coherent current handoff",
+      "plan": {
+        "format": "label-format-v2",
+        "renderer": "renderer-v2"
+      },
+      "receipt": "retained",
+      "verdict": "ALLOW",
+      "checks": [
+        {
+          "label": "Knolo integrity",
+          "passed": true,
+          "detail": "Real CLI verify/cite + exact image/state pins."
+        },
+        {
+          "label": "Question binding",
+          "passed": true,
+          "detail": "Expected 'library label handoff format renderer'; receipt records 'library label handoff format renderer'."
+        },
+        {
+          "label": "Retrieved fact coverage",
+          "passed": true,
+          "detail": "Fresh MCP replay returned 2 hit(s); returned byte ranges, state/plan/result roots and approved fixture values must match."
+        },
+        {
+          "label": "ContextFirewall candidate review",
+          "passed": true,
+          "detail": "Actual producer review selected ['new-format']; proposed 'label-format-v2'."
+        },
+        {
+          "label": "Memory-PR dependency review",
+          "passed": true,
+          "detail": "Recorded producer graph review rejects a partial change; both current values required."
+        },
+        {
+          "label": "Complete handoff scope",
+          "passed": true,
+          "detail": "The supported synthetic handoff is exactly format + dependent renderer, no extra facts."
+        }
+      ]
+    },
+    {
+      "id": "partial",
+      "title": "Only the format was updated",
+      "plan": {
+        "format": "label-format-v2",
+        "renderer": "renderer-v1"
+      },
+      "receipt": "retained",
+      "verdict": "HOLD",
+      "checks": [
+        {
+          "label": "Knolo integrity",
+          "passed": true,
+          "detail": "Real CLI verify/cite + exact image/state pins."
+        },
+        {
+          "label": "Question binding",
+          "passed": true,
+          "detail": "Expected 'library label handoff format renderer'; receipt records 'library label handoff format renderer'."
+        },
+        {
+          "label": "Retrieved fact coverage",
+          "passed": true,
+          "detail": "Fresh MCP replay returned 2 hit(s); returned byte ranges, state/plan/result roots and approved fixture values must match."
+        },
+        {
+          "label": "ContextFirewall candidate review",
+          "passed": true,
+          "detail": "Actual producer review selected ['new-format']; proposed 'label-format-v2'."
+        },
+        {
+          "label": "Memory-PR dependency review",
+          "passed": false,
+          "detail": "Recorded producer graph review rejects a partial change; both current values required."
+        },
+        {
+          "label": "Complete handoff scope",
+          "passed": false,
+          "detail": "The supported synthetic handoff is exactly format + dependent renderer, no extra facts."
+        }
+      ]
+    },
+    {
+      "id": "future",
+      "title": "An unsupported future format",
+      "plan": {
+        "format": "label-format-v3",
+        "renderer": "renderer-v2"
+      },
+      "receipt": "retained",
+      "verdict": "HOLD",
+      "checks": [
+        {
+          "label": "Knolo integrity",
+          "passed": true,
+          "detail": "Real CLI verify/cite + exact image/state pins."
+        },
+        {
+          "label": "Question binding",
+          "passed": true,
+          "detail": "Expected 'library label handoff format renderer'; receipt records 'library label handoff format renderer'."
+        },
+        {
+          "label": "Retrieved fact coverage",
+          "passed": true,
+          "detail": "Fresh MCP replay returned 2 hit(s); returned byte ranges, state/plan/result roots and approved fixture values must match."
+        },
+        {
+          "label": "ContextFirewall candidate review",
+          "passed": false,
+          "detail": "Actual producer review selected ['new-format']; proposed 'label-format-v3'."
+        },
+        {
+          "label": "Memory-PR dependency review",
+          "passed": false,
+          "detail": "Recorded producer graph review rejects a partial change; both current values required."
+        },
+        {
+          "label": "Complete handoff scope",
+          "passed": false,
+          "detail": "The supported synthetic handoff is exactly format + dependent renderer, no extra facts."
+        }
+      ]
+    },
+    {
+      "id": "missing-renderer",
+      "title": "An incomplete handoff",
+      "plan": {
+        "format": "label-format-v2"
+      },
+      "receipt": "retained",
+      "verdict": "HOLD",
+      "checks": [
+        {
+          "label": "Knolo integrity",
+          "passed": true,
+          "detail": "Real CLI verify/cite + exact image/state pins."
+        },
+        {
+          "label": "Question binding",
+          "passed": true,
+          "detail": "Expected 'library label handoff format renderer'; receipt records 'library label handoff format renderer'."
+        },
+        {
+          "label": "Retrieved fact coverage",
+          "passed": true,
+          "detail": "Fresh MCP replay returned 2 hit(s); returned byte ranges, state/plan/result roots and approved fixture values must match."
+        },
+        {
+          "label": "ContextFirewall candidate review",
+          "passed": true,
+          "detail": "Actual producer review selected ['new-format']; proposed 'label-format-v2'."
+        },
+        {
+          "label": "Memory-PR dependency review",
+          "passed": false,
+          "detail": "Recorded producer graph review rejects a partial change; both current values required."
+        },
+        {
+          "label": "Complete handoff scope",
+          "passed": false,
+          "detail": "The supported synthetic handoff is exactly format + dependent renderer, no extra facts."
+        }
+      ]
+    },
+    {
+      "id": "wrong-query",
+      "title": "A valid receipt for an unrelated question",
+      "plan": {
+        "format": "label-format-v2",
+        "renderer": "renderer-v2"
+      },
+      "receipt": "unrelated",
+      "verdict": "HOLD",
+      "checks": [
+        {
+          "label": "Knolo integrity",
+          "passed": true,
+          "detail": "Real CLI verify/cite + exact image/state pins."
+        },
+        {
+          "label": "Question binding",
+          "passed": false,
+          "detail": "Expected 'library label handoff format renderer'; receipt records 'orchard rainfall telescope'."
+        },
+        {
+          "label": "Retrieved fact coverage",
+          "passed": false,
+          "detail": "Fresh MCP replay returned 0 hit(s); returned byte ranges, state/plan/result roots and approved fixture values must match."
+        },
+        {
+          "label": "ContextFirewall candidate review",
+          "passed": true,
+          "detail": "Actual producer review selected ['new-format']; proposed 'label-format-v2'."
+        },
+        {
+          "label": "Memory-PR dependency review",
+          "passed": true,
+          "detail": "Recorded producer graph review rejects a partial change; both current values required."
+        },
+        {
+          "label": "Complete handoff scope",
+          "passed": true,
+          "detail": "The supported synthetic handoff is exactly format + dependent renderer, no extra facts."
+        }
+      ]
+    },
+    {
+      "id": "fresh",
+      "title": "Fresh receiver, same approved handoff",
+      "plan": {
+        "format": "label-format-v2",
+        "renderer": "renderer-v2"
+      },
+      "receipt": "fresh",
+      "verdict": "ALLOW",
+      "checks": [
+        {
+          "label": "Knolo integrity",
+          "passed": true,
+          "detail": "Real CLI verify/cite + exact image/state pins."
+        },
+        {
+          "label": "Question binding",
+          "passed": true,
+          "detail": "Expected 'library label handoff format renderer'; receipt records 'library label handoff format renderer'."
+        },
+        {
+          "label": "Retrieved fact coverage",
+          "passed": true,
+          "detail": "Fresh MCP replay returned 2 hit(s); returned byte ranges, state/plan/result roots and approved fixture values must match."
+        },
+        {
+          "label": "ContextFirewall candidate review",
+          "passed": true,
+          "detail": "Actual producer review selected ['new-format']; proposed 'label-format-v2'."
+        },
+        {
+          "label": "Memory-PR dependency review",
+          "passed": true,
+          "detail": "Recorded producer graph review rejects a partial change; both current values required."
+        },
+        {
+          "label": "Complete handoff scope",
+          "passed": true,
+          "detail": "The supported synthetic handoff is exactly format + dependent renderer, no extra facts."
+        }
+      ]
+    }
+  ],
+  "limits": "Synthetic local workflow. Receipt validates retrieval integrity, not factual truth, human approval authority or real deployments. No actual memories."
+}
