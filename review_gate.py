@@ -121,7 +121,6 @@ def mount_and_replay(out):
             "pack":summary,"producer":review,"proofs":proofs,"scenarios":scenarios,
             "limits":"Synthetic local workflow. Receipt validates retrieval integrity, not factual truth, human approval authority or real deployments. No actual memories."}
     (out/"report.json").write_text(json.dumps(result,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-    print(json.dumps({"scenarios":[{"id":s["id"],"verdict":s["verdict"]} for s in scenarios],"all_receipts_verified":all(x["verify"]["ok"] for x in proofs.values()),"pin":summary["sha256"]},indent=2))
     return result
 
 if __name__=="__main__":
@@ -129,4 +128,6 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--out",type=Path,default=HERE/"reviewer")
     args=cli.parse_args()
-    mount_and_replay(args.out.resolve())
+    result=mount_and_replay(args.out.resolve())
+    scenarios=result['scenarios']; proofs=result['proofs']; summary=result['pack']
+    print(json.dumps({"scenarios":[{"id":s["id"],"verdict":s["verdict"]} for s in scenarios],"all_receipts_verified":all(x["verify"]["ok"] for x in proofs.values()),"pin":summary["sha256"]},indent=2))
