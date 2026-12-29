@@ -13,6 +13,39 @@ A fictional library is migrating a label-printing workflow. Three agents have co
 
 This is a new reusable integration example, not a change to either project's core. All records and fixtures are original synthetic examples. The ContextFirewall stage uses the actual four check functions with LLM adjudication disabled, not the full Cognee ingestion or hosted API. Memory-PR uses a temporary disk-backed vault and its actual review engine; it does not open a real pull request. Knolo does not call a model, and the receiver is an MCP client harness rather than an LLM. A receipt verifies retrieved knowledge integrity and replay, not factual truth, approval authority, or real-world deployment safety.
 
+## Run the reviewer demo
+
+With Node 24, npm and Python 3.12 on Linux, install once and run from this checkout.
+The reviewer command uses only the Python standard library and local npm packages.
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+python3 review_demo.py --out ../handoff-run
+```
+
+Open the printed **local review.html**. Match its replay ID to the terminal, then
+select **A valid receipt for an unrelated question**. The orchard query verifies
+but returns zero hits for the library handoff. Compare **Fresh receiver, same
+approved handoff** to see why the current label format and renderer pass together.
+Expect two ALLOW and four HOLD decisions. Both outcomes are dry runs.
+
+Each run needs a new directory. It contains the standalone viewer, `report.json`
+with verify/cite outputs, and `fresh.receipt.json` and `unrelated.receipt.json`.
+The command mounts the existing image, checks three receipts and runs nine tests
+on these results before rendering. Producer observations and the retained receipt
+come from `evidence/`. The repository's root viewer and `reviewer/` stay unchanged.
+After an interrupted run choose another directory.
+
+Optional Playwright check with an installed Chromium browser:
+
+```sh
+python3 browser_review_test.py --run-dir ../handoff-run --chromium /path/to/chromium
+```
+
+This compares the full embedded report with the run's JSON and saves desktop
+and mobile screenshots in the run's `screens/` folder. Add `--inline` to test
+HTML contents without testing file navigation.
+
 ## Inspect the evidence
 
 - `evidence/review.json` — 1 of 3 candidate memories passed; partial change blocked; complete change allowed.
@@ -71,18 +104,14 @@ The new receiver gate preserves the original skills-only image, policy, pin, rec
 
 The consumer checks exact question binding, actual returned byte ranges and state/plan/result roots, approved fixture text, ContextFirewall selection, Memory-PR dependency review and exact complete scope. The new proof runner re-verifies actual CLI receipts rather than trusting HTML or arbitrary caller-supplied verification claims. These are synthetic deterministic teaching cases, not real approval authority or a production security gate.
 
-Reproduce the review report after the original pinned dependency installation:
-
-```sh
-npm ci --ignore-scripts --no-audit --no-fund
-python3 review_gate.py
-python3 render_review.py
-python3 -m unittest -v review_gate_test.py
-```
+For a fresh run use [the reviewer demo](#run-the-reviewer-demo). The following
+files describe the **archived snapshot**. Running `python3 -m unittest -v review_gate_test.py`
+checks this snapshot. The lower-level `review_gate.py` and `render_review.py`
+commands with no arguments overwrite the checked-in report files and viewer.
 
 - [reviewer/report.json](reviewer/report.json): all actual CLI outputs, MCP hits and per-case decisions.
 - [Fresh receipt](reviewer/fresh.receipt.json) · [Unrelated receipt](reviewer/unrelated.receipt.json): actual newly exported receipts for the same original pinned image.
-- `review_gate_test.py`: eight tests, including all 18 combinations of six proposed handoffs and three actual receipts, cross-checks of exact pin and result-root, wrong CLI-result binding, mismatched byte ranges, wrong producer record and extra facts.
+- `review_gate_test.py`: nine tests, including all 18 combinations of six proposed handoffs and three actual receipts, cross-checks of exact pin and result-root, wrong CLI-result binding, mismatched byte ranges, wrong producer record and extra facts.
 - Optional browser smoke: `python3 browser_review_test.py --chromium /path/to/chromium` with Playwright installed. It opens a local file, exercises all six cases on desktop/mobile and checks no network requests or page errors.
 
 The original producer and receiver remain reproducible using the commands above. Fresh local Knolo replay and consumer tests do not independently re-run upstream producers unless the pinned Python dependencies are also installed and `producer.py` is run separately.

@@ -5,15 +5,25 @@ from review_gate import SCENARIOS, EXPECTED, gate, load, pin_check, EVID
 
 HERE=Path(__file__).resolve().parent
 class GateTest(unittest.TestCase):
+    directory = HERE / "reviewer"
+
     @classmethod
     def setUpClass(cls):
-        cls.report=load(HERE/"reviewer/report.json")
+        cls.report=load(cls.directory / "report.json")
         cls.proofs=cls.report["proofs"]
         cls.review=cls.report["producer"]
         cls.summary=cls.report["pack"]
 
     def check(self, scenario, proof):
         return gate(scenario,proof,self.review,self.summary)
+
+    def test_report_matches_receipt_files_and_decisions(self):
+        for key in ("fresh", "unrelated"):
+            self.assertEqual(self.proofs[key]["bundle"], load(self.directory / f"{key}.receipt.json"))
+        self.assertEqual(self.proofs["retained"]["bundle"], load(EVID / "handoff.receipt.json"))
+        self.assertEqual(self.report["scenarios"], [
+            self.check(s, self.proofs[s["receipt"]]) for s in SCENARIOS
+        ])
 
     def test_six_scenarios(self):
         verdicts={s["id"]:self.check(s,self.proofs[s["receipt"]])["verdict"] for s in SCENARIOS}
