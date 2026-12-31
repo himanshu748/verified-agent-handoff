@@ -1,0 +1,35 @@
+name: Verify handoff evidence
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned local Knolo packages
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Validate archived evidence
+        run: python3 -B -m unittest -v review_gate_test.py
+      - name: Fresh offline replay and nine checks
+        run: python3 -B review_demo.py --out "$RUNNER_TEMP/handoff-run"
+      - name: Preserve committed evidence
+        run: git diff --exit-code
